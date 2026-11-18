@@ -1,6 +1,6 @@
 
 import { db } from "@/index";
-import { categories, sizes, products } from "@/db/schema";
+import { categories, sizes, products } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import ProductForm from "./components/product-form";
 

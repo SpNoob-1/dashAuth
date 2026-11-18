@@ -1,7 +1,7 @@
 "use client";
 
 import Heading from "@/components/heading";
-import { sizes } from "@/db/schema";
+import { sizes } from "@/lib/db/schema";
 import { InferSelectModel } from "drizzle-orm";
 import { Button } from "@/components/ui/button";
 import { Trash } from "lucide-react";
@@ -38,9 +38,9 @@ const SizeForm = ({ initialData }: SizeFormProps) => {
         }
     });
 
-    const title = initialData ? "Editar tamano" : "Creatar tamano";
-    const description = initialData ? "Editar tamano" : "Creatar tamano";
-    const toastMessage = initialData ? "Tamano Actualizado correctamente" : "Tamano Creado correctamente";
+    const title = initialData ? "Editar tamaños" : "Creatar tamaño";
+    const description = initialData ? "Editar tamaño" : "Creatar tamaño";
+    const toastMessage = initialData ? "Tamaño Actualizado correctamente" : "Tamaño Creado correctamente";
     const action = initialData ? "Guardar Cambios" : "Crear";
 
 

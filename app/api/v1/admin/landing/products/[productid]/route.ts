@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/index";
-import { products } from "@/db/schema";
+import { products } from "@/lib/db/schema";
 import { productSchemaIsLanding } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
 import { revalidatePath } from "next/cache";

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/index";
-import { categories } from "@/db/schema";
+import { categories } from "@/lib/db/schema";
 import { categorySchema } from "@/schemas"; // O usa tu esquema parcial si lo creaste
 import { getCurrentUser } from "@/lib/auth";
 import { revalidatePath } from "next/cache";

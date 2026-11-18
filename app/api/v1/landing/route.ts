@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { eq, and } from "drizzle-orm";
 import { db } from "@/index";
-import { products, categories, landingSecciones } from "@/db/schema";
+import { products, categories, landingSecciones } from "@/lib/db/schema";
 import { corsHeaders } from "@/lib/cors";
 
 export async function GET(
@@ -14,7 +14,6 @@ export async function GET(
 
         const categoryId = searchParams.get("categoryid") || undefined;
         const sizeId = searchParams.get("sizeid") || undefined;
-        const isFeatured = searchParams.get("isFeatured");
 
 
         const productList = await db.query.products.findMany({

@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { billboards } from "@/db/schema";
+import { billboards } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import BillboardForm from "./components/billboard-form";
 

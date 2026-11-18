@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { products, categories, sizes } from "@/db/schema";
+import { products, categories, sizes } from "@/lib/db/schema";
 import ProductClient from "./components/main-client";
 import { asc, desc, eq } from "drizzle-orm";
 import { format } from "date-fns";

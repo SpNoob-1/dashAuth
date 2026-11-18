@@ -2,16 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyToken } from "@/lib/auth";
 import { corsHeaders } from "@/lib/cors";
 import { getUserById } from "@/data/users";
-import { addresses, orders, orderItems, exclusionsDetail, ordersStates, products } from "@/db/schema";
+import { addresses, orders, orderItems, exclusionsDetail, ordersStates, products } from "@/lib/db/schema";
 import { db } from "@/index";
 import { eq, and, inArray } from "drizzle-orm";
-import { sendOrderConfirmationEmail } from "@/lib/mail"; // Tu servicio de correos
+import { sendOrderConfirmationEmail } from "@/lib/mail";
 
 // Estructura esperada en el body del POST
 interface CheckoutItemPayload {
     productId: string;
     quantity: number;
-    exclusions?: string; // Ej. "Sin nueces, sin lactosa"
+    exclusions?: string;
 }
 
 export async function POST(req: NextRequest) {

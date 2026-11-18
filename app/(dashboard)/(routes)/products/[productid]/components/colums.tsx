@@ -60,7 +60,7 @@ export const Columns = (
     }),
     columnHelper.display({
         id: "actions",
-        header: "Actiones",
+        header: "Acciones",
         cell: ({ row }) => {
             const product = row.original
             return (

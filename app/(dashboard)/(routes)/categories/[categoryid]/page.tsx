@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { categories, billboards as billboardsTable } from "@/db/schema";
+import { categories, billboards as billboardsTable } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import CategoryForm from "./components/category-form";
 

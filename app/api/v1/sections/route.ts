@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/index";
-import { landingSecciones } from "@/db/schema";
+import { landingSecciones } from "@/lib/db/schema";
 import { corsHeaders } from "@/lib/cors";
 import { eq } from "drizzle-orm";
 
@@ -8,8 +8,6 @@ export async function GET(req: Request) {
     try {
         const { searchParams } = new URL(req.url);
         const isActiveParam = searchParams.get("isActive");
-
-        // Evaluamos si pasaron el parámetro de forma limpia
         const sectionsList = await db.query.landingSecciones.findMany({
             where: isActiveParam ? eq(landingSecciones.isActive, true) : undefined,
             orderBy: (landingSecciones, { asc }) => [asc(landingSecciones.order)],

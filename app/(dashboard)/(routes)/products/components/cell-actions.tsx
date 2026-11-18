@@ -46,7 +46,9 @@ const CellActions = ({ product }: CellActionsProps) => {
             });
 
             toast.success(res.data.success || "Estado actualizado correctamente");
+            router.push(`/products`);
             router.refresh();
+
         } catch (error) {
             console.error("[TOGGLE_STATUS_ERROR]", error);
             toast.error("Hubo un error al actualizar el estado.");

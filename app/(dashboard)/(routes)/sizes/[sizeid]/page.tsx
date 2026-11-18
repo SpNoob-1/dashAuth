@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { sizes } from "@/db/schema";
+import { sizes } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import SizeForm from "./components/size-form";
 

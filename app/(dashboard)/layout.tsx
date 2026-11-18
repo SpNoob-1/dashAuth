@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Sidebar } from "@/components/sidebar";
 import { getCurrentUser } from "@/lib/auth";
+import { Toaster } from "sonner";
 
 export default async function DashboardLayout({
     children,
@@ -13,7 +14,6 @@ export default async function DashboardLayout({
         redirect("/auth/register");
     }
 
-    // 3. Validamos si su rol es ADMIN
     if (user.rol !== "ADMIN") {
         redirect("/auth/loguin")
     }
@@ -23,10 +23,10 @@ export default async function DashboardLayout({
             <div className="flex flex-row ">
                 <Sidebar />
                 <div className="flex w-full items-center justify-center ">
+                    <Toaster richColors position="top-center" duration={3000} />
                     {children}
                 </div>
             </div>
-
         </>
     );
 }

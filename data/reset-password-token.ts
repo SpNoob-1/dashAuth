@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { passwordResetTokens } from "@/db/schema";
+import { passwordResetTokens } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 
 export async function getResetPasswordTokenByToken(token: string) {

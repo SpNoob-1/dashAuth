@@ -1,7 +1,7 @@
 // app/api/v1/auth/register/route.ts
 import { NextResponse } from "next/server";
 import { db } from "@/index";
-import { users } from "@/db/schema"
+import { users } from "@/lib/db/schema"
 import { hashPassword } from "@/lib/auth";
 import { RegisterSchema } from "@/schemas";
 import { getUserByEmail } from "@/data/users";

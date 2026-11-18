@@ -1,5 +1,5 @@
 import { db } from "../index";
-import { ordersStates } from "@/db/schema";
+import { ordersStates } from "@/lib/db/schema";
 
 async function main() {
     const estadosBase = [

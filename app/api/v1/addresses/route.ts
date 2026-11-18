@@ -4,7 +4,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/index";
 import { eq, and } from "drizzle-orm";
-import { addresses } from "@/db/schema";
+import { addresses } from "@/lib/db/schema";
 import { corsHeaders } from "@/lib/cors";
 import { getUserById } from "@/data/users";
 import { verifyToken } from "@/lib/auth";
@@ -87,37 +87,57 @@ export async function POST(req: NextRequest) {
                 { status: 404, headers: corsHeaders }
             );
         }
+
         if (!validation.success) {
             return NextResponse.json(
                 {
                     error: "Datos de registro inválidos",
                     details: validation.error.flatten((issue) => issue.message).fieldErrors,
                 },
-                { status: 400 }
+                { status: 400, headers: corsHeaders }
             );
         }
 
         const { alias, street, isDefault, municipioId, details } = validation.data;
 
-        const [newAddress] = await db
-            .insert(addresses)
-            .values({
-                userId: dbUser.id,
-                municipioId: municipioId,
-                alias,
-                details,
-                street,
-                isDefault,
-            })
-            .returning();
+        const newAddress = await db.transaction(async (tx) => {
+            if (isDefault) {
+                await tx
+                    .update(addresses)
+                    .set({ isDefault: false })
+                    .where(
+                        and(
+                            eq(addresses.userId, dbUser.id),
+                            eq(addresses.isDefault, true)
+                        )
+                    );
+            }
+
+            const [created] = await tx
+                .insert(addresses)
+                .values({
+                    userId: dbUser.id,
+                    municipioId,
+                    alias,
+                    details,
+                    street,
+                    isDefault,
+                })
+                .returning();
+
+            return created;
+        });
 
         return NextResponse.json(
-            { success: "Direccion creada correctamente.", data: newAddress },
+            { success: "Dirección creada correctamente.", data: newAddress },
             { status: 201, headers: corsHeaders }
         );
 
     } catch (error) {
         console.error("[ADDRESSE_POST_ERROR]", error);
-        return NextResponse.json({ error: "Internal Error" }, { status: 500 });
+        return NextResponse.json(
+            { error: "Internal Error" },
+            { status: 500, headers: corsHeaders }
+        );
     }
 }

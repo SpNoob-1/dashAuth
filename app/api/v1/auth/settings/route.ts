@@ -2,7 +2,7 @@ import { SettingsSchema } from "@/schemas";
 import { NextResponse } from "next/server";
 import { getCurrentUser, hashPassword, comparePassword } from "@/lib/auth";
 import { db } from "@/index";
-import { users } from "@/db/schema";
+import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { getUserById, getUserByEmail } from "@/data/users";
 import { signToken } from "@/lib/auth";

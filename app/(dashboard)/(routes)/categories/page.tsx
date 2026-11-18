@@ -1,7 +1,7 @@
 //src/app/(dashboard)/[storeId]/(routes)/categories/page.tsx
 
 import { db } from "@/index";
-import { categories, billboards } from "@/db/schema";
+import { categories, billboards } from "@/lib/db/schema";
 import CategoriesClient from "./components/main-client";
 import { asc, desc, eq } from "drizzle-orm";
 import { format } from "date-fns";

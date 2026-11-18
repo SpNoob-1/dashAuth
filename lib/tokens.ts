@@ -1,6 +1,6 @@
 // lib/tokens.ts
 import { db } from "@/index";
-import { verificationToken, passwordResetTokens } from "@/db/schema";
+import { verificationToken, passwordResetTokens } from "@/lib/db/schema";
 import { getVerificationTokenByEmail } from "@/data/verification-token";
 import { getResetPasswordTokenByEmail } from "@/data/reset-password-token";
 import { eq } from "drizzle-orm";

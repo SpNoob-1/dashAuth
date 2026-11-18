@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/index";
-import { categories } from "@/db/schema";
+import { categories } from "@/lib/db/schema";
 import { categorySchema } from "@/schemas";
 import { getCurrentUser } from '@/lib/auth';
 import { revalidatePath } from "next/cache";

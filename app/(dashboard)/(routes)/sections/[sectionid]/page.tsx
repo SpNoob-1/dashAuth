@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { landingSecciones } from "@/db/schema";
+import { landingSecciones } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import SizeForm from "./components/section-form";
 

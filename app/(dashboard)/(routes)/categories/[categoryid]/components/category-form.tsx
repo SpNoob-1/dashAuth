@@ -1,7 +1,7 @@
 "use client";
 
 import Heading from "@/components/heading";
-import { categories, billboards } from "@/db/schema";
+import { categories, billboards } from "@/lib/db/schema";
 import { InferSelectModel } from "drizzle-orm";
 import { Button } from "@/components/ui/button";
 import { Trash } from "lucide-react";
@@ -89,17 +89,6 @@ const CategoryForm = ({ initialData, billboards }: CategoryFormProps) => {
         <div className="space-y-4 w-full">
             <div className="flex items-center justify-between w-full">
                 <Heading Title={title} Description={description} />
-                {initialData && (
-                    <Button
-                        variant="destructive"
-                        size="icon"
-                        onClick={() => setOpen(true)}
-                        disabled={isPending}
-                        type="button"
-                    >
-                        <Trash className="h-4 w-4" />
-                    </Button>
-                )}
             </div>
             <Separator className="my-4 w-full" />
 

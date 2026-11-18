@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Plus, Save } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useRouter } from "next/navigation";
-import { categories } from "@/db/schema";
+import { categories } from "@/lib/db/schema";
 import { InferSelectModel } from "drizzle-orm";
 import { DataTable } from "@/components/ui/data-table";
 import { CategoryColumns, Columns } from "../[categoryid]/components/columns";

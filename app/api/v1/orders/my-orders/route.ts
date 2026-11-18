@@ -1,6 +1,6 @@
 // GET /api/v1/orders/my-orders
 import { db } from "@/index";
-import { orders } from "@/db/schema";
+import { orders } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { NextResponse, NextRequest } from "next/server";
 import { verifyToken } from "@/lib/auth";

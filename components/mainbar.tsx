@@ -8,6 +8,7 @@ export function MainBar({ className, ...props }: React.HTMLAttributes<HTMLElemen
 
     const pathname = usePathname();
 
+    // RUTAS DE NAVEGACION
     const routes = [
         {
             href: `/sizes`,

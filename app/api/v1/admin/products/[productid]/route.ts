@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm"; // <-- Asegúrate de importar 'eq'
 import { db } from "@/index";
-import { products, images } from "@/db/schema";
+import { products, images } from "@/lib/db/schema";
 import { productSchemaUpdate } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
 

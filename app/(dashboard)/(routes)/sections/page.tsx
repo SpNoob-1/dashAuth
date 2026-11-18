@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { landingSecciones } from "@/db/schema";
+import { landingSecciones } from "@/lib/db/schema";
 import SectionClient from "./components/main-client";
 import { asc, desc } from "drizzle-orm";
 import { format } from "date-fns";

@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { orders, users, ordersStates, orderItems, exclusionsDetail, products } from "@/db/schema";
+import { orders, users, ordersStates, orderItems, exclusionsDetail, products } from "@/lib/db/schema";
 import MainOrders from "./components/main-orders";
 import { desc, eq } from "drizzle-orm";
 import { format } from "date-fns";

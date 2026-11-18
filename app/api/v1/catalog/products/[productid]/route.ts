@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { eq, and } from "drizzle-orm";
 import { db } from "@/index";
-import { products } from "@/db/schema";
+import { products } from "@/lib/db/schema";
 import { corsHeaders } from "@/lib/cors";
 
 export async function GET(

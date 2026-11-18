@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { NewPasswordSchema } from "@/schemas";
 import { hashPassword } from "@/lib/auth";
-import { users, passwordResetTokens } from "@/db/schema";
+import { users, passwordResetTokens } from "@/lib/db/schema";
 import { getUserByEmail } from "@/data/users";
 import { getResetPasswordTokenByToken } from "@/data/reset-password-token"; // <-- Tu helper correcto
 import { db } from "@/index";
@@ -35,7 +35,6 @@ export async function POST(req: Request) {
 
         const { password } = validation.data;
 
-        // Usamos tu helper correcto para buscar el token
         const existingToken = await getResetPasswordTokenByToken(token);
 
         if (!existingToken) {

@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { billboards } from "@/db/schema";
+import { billboards } from "@/lib/db/schema";
 import BillboardClient from "./components/main-client";
 import { desc, eq } from "drizzle-orm";
 import { format } from "date-fns";

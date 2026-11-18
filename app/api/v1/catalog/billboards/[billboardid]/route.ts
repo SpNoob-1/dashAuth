@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { eq, and } from "drizzle-orm";
 import { db } from "@/index";
 import { corsHeaders } from "@/lib/cors";
-import { billboards } from "@/db/schema"
+import { billboards } from "@/lib/db/schema"
 
 
 export async function GET(

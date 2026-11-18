@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/index";
-import { users, verificationToken } from "@/db/schema"
+import { users, verificationToken } from "@/lib/db/schema"
 import { getVerificationTokenByToken } from "@/data/verification-token";
 import { getUserByEmail } from "@/data/users";
 import { eq } from "drizzle-orm";
@@ -24,7 +24,7 @@ export async function GET(req: Request) {
                 { status: 404 }
             );
         }
-        const { email, expires } = existingToken;
+        const { email } = existingToken;
 
         if (new Date(existingToken.expires).getTime() < Date.now()) {
             return NextResponse.json({ error: "Token de verificación expirado" }, { status: 410 });

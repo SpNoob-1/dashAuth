@@ -1,6 +1,6 @@
 
 import { getCurrentUser } from "@/lib/auth";
-import { SettingsForm } from "@/components/auth/settings";
+import { SettingsForm } from "@/components/settings";
 
 
 export default async function SettingsPage() {

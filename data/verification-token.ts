@@ -1,5 +1,5 @@
 import { db } from "@/index"; // Tu instancia de Drizzle
-import { verificationToken } from "@/db/schema";
+import { verificationToken } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

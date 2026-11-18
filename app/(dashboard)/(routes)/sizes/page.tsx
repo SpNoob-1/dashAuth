@@ -1,5 +1,5 @@
 import { db } from "@/index";
-import { sizes } from "@/db/schema";
+import { sizes } from "@/lib/db/schema";
 import SizesClient from "./components/main-client";
 import { desc, eq } from "drizzle-orm";
 import { format } from "date-fns";

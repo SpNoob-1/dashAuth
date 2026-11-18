@@ -1,7 +1,7 @@
 "use client";
 
 import Heading from "@/components/heading";
-import { products, categories, sizes, images } from "@/db/schema";
+import { products, categories, sizes, images } from "@/lib/db/schema";
 import { InferSelectModel } from "drizzle-orm";
 import { Button } from "@/components/ui/button";
 import { Trash } from "lucide-react";

@@ -11,7 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FieldGroup, Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { roleEnum } from "@/db/schema";
+import { roleEnum } from "@/lib/db/schema";
 export type UserRole = (typeof roleEnum.enumValues)[number];
 
 interface SettingsFormProps {

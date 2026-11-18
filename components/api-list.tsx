@@ -15,17 +15,38 @@ export const ApiList = ({ entityName, entityIdName }: ApiListProps) => {
 
     return (
         <div>
-
             <ApiAlert
-                title="METHOD"
+                title="GET"
+                description={`${baseUrl}/catalog/${entityName}`}
+                variant="public"
+            />
+            <ApiAlert
+                title="GET"
+                description={`${baseUrl}/catalog/${entityName}/{${entityIdName}}`}
+                variant="public"
+            />
+            <ApiAlert
+                title="POST"
                 description={`${baseUrl}/${entityName}`}
                 variant="public"
             />
             <ApiAlert
-                title="METHOD"
+                title="PATCH"
                 description={`${baseUrl}/${entityName}/{${entityIdName}}`}
+                variant="public"
+            />
+            <ApiAlert
+                title="PUT"
+                description={`${baseUrl}/landing/${entityName}`}
+                variant="public"
+            />
+            <ApiAlert
+                title="PATCH"
+                description={`${baseUrl}/landing/${entityName}/{${entityIdName}}`}
                 variant="public"
             />
         </div>
     )
 }
+
+// /api/v1/admin/landing/categories

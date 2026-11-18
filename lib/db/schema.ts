@@ -3,7 +3,7 @@ import { relations } from "drizzle-orm";
 import crypto from "node:crypto";
 
 export const roleEnum = pgEnum("rol_enum", ["CLIENTE", "ADMIN"]);
-
+// USUARIO
 export const users = pgTable('users', {
     id: uuid("id").primaryKey().defaultRandom(),
     name: varchar("name", { length: 255 }).notNull(),
@@ -36,6 +36,8 @@ export const passwordResetTokens = pgTable("password_reset_token", {
     token: text("token").notNull().unique(),
     expires: timestamp("expires", { mode: "date" }).notNull(),
 });
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 
 // SECCIONES DEL LANDING //
 export const landingSecciones = pgTable("landing_secciones", {
@@ -178,7 +180,7 @@ export const images = pgTable("images", {
         .defaultNow(),
 });
 
-// ESTADOS DE PEDIDOS (Movido arriba de orders por dependencia) //
+// ESTADOS DE PEDIDOS //
 export const ordersStates = pgTable("orders_states", {
     id: uuid("id").primaryKey().defaultRandom(),
     nombre: varchar("nombre", { length: 100 }).notNull().unique(),

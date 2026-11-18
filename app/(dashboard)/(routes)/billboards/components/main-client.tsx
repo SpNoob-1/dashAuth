@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useRouter, useParams } from "next/navigation";
-import { billboards } from "@/db/schema";
+import { billboards } from "@/lib/db/schema";
 import { InferSelectModel } from "drizzle-orm";
 import { DataTable } from "@/components/ui/data-table";
 import { BillboardColumns, columns } from "../[billboardid]/components/columns";

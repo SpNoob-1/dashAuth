@@ -1,7 +1,7 @@
 "use client";
 
 import Heading from "@/components/heading";
-import { landingSecciones } from "@/db/schema";
+import { landingSecciones } from "@/lib/db/schema";
 import { InferSelectModel } from "drizzle-orm";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";

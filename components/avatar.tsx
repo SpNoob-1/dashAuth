@@ -30,20 +30,12 @@ export function DropdownMenuAvatar() {
             </Avatar></Button>} />
             <DropdownMenuContent className={"w-full"}>
                 <DropdownMenuGroup>
-                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                    <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
                     <DropdownMenuItem>
                         <Link href="/configuracion" className={"flex items-center gap-x-2 rounded-md "}>
                             <p>Configuracion</p>
                         </Link>
                         <DropdownMenuShortcut> <User className="w-4 h-4" /></DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                        Billing
-                        <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                        Settings
-                        <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
                     </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />

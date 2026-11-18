@@ -3,7 +3,7 @@ import { SettingsSchema } from "@/schemas";
 import { NextResponse, NextRequest } from "next/server"; // <-- Usar NextRequest
 import { comparePassword, hashPassword, verifyToken } from "@/lib/auth"; // <-- Importamos verifyToken
 import { db } from "@/index";
-import { users } from "@/db/schema";
+import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { getUserById, getUserByEmail } from "@/data/users";
 import { signToken } from "@/lib/auth";

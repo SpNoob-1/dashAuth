@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { roleEnum } from "@/db/schema";
+import { roleEnum } from "@/lib/db/schema";
 
 
 export const SettingsSchema = z.object({
@@ -20,7 +20,7 @@ export const SettingsSchema = z.object({
             .trim()
     ),
 
-    // CAMBIO CRUCIAL: Envueltas en z.optional() para que si van vacías ("" o undefined) no fallen
+    // OPCIONAL: Envueltas en z.optional() para que si van vacías ("" o undefined) no fallen
     password: z.optional(
         z.string()
             .min(6, { message: "La contraseña debe tener al menos 6 caracteres" })
@@ -349,7 +349,7 @@ export const addressSchema = z.object({
         .refine((val) => val.trim().length > 0, {
             message: "La dirrecion no puede contener únicamente espacios en blanco.",
         }),
-    isDefault: z.boolean().default(true).optional(),
+    isDefault: z.boolean().default(false).optional(),
     municipioId: z
         .string({ message: "Debes seleccionar un municipio." })
         .trim()

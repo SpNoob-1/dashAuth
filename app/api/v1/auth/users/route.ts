@@ -1,5 +1,7 @@
+// app/api/v1/auth/users/route.ts
+
 import { db } from "@/index";
-import { users } from "@/db/schema";
+import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { NextResponse, NextRequest } from "next/server";
 import { verifyToken } from "@/lib/auth";
@@ -19,7 +21,7 @@ export async function GET(req: NextRequest) {
         // 2. Verificar y decodificar el token para obtener los datos del usuario (ej. su id)
         const payload = await verifyToken(token);
 
-        if (!payload || !payload.sub) { // Asumiendo que 'sub' o 'id' guarda el ID del usuario en tu JWT
+        if (!payload || !payload.sub) {
             return NextResponse.json(
                 { error: "Token inválido o expirado" },
                 { status: 401 }

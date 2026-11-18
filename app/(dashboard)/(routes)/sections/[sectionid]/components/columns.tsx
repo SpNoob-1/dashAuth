@@ -53,7 +53,7 @@ export const Columns = (
     }),
     columnHelper.display({
         id: "actions",
-        header: "Actiones",
+        header: "Acciones",
         cell: ({ row }) => {
             const section = row.original
             return (

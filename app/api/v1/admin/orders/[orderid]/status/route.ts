@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/index";
-import { ordersStates, orders } from "@/db/schema";
+import { ordersStates, orders } from "@/lib/db/schema";
 import { orderStateSchema } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
 import { revalidatePath } from "next/cache";

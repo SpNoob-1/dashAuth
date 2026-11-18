@@ -1,7 +1,7 @@
 // api/v1/catalog/categories
 import { NextResponse } from "next/server";
 import { db } from "@/index";
-import { sizes } from "@/db/schema";
+import { sizes } from "@/lib/db/schema";
 import { corsHeaders } from "@/lib/cors";
 
 export async function GET() {
