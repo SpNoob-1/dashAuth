@@ -6,6 +6,7 @@ import { corsHeaders } from "@/lib/cors";
 
 export async function GET() {
     try {
+        console.log("🔥 [DB HIT] Consultando categorías en PostgreSQL...");
         const categoriesList = await db.query.categories.findMany({
             with: {
                 billboard: true, // Esto hace el JOIN automático para traerte los datos del billboard asociado

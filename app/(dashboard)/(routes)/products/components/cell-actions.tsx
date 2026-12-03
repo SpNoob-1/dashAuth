@@ -41,7 +41,7 @@ const CellActions = ({ product }: CellActionsProps) => {
         try {
             const newValue = !currentValue;
 
-            const res = await axios.patch(`/api/v1/admin/landing/products/${product.id}`, {
+            const res = await axios.patch(`/api/v1/admin/landing/products/${product.id}/toggle-landing`, {
                 [field]: newValue,
             });
 

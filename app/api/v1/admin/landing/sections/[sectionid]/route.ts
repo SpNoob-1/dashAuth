@@ -6,7 +6,7 @@ import { db } from "@/index";
 import { landingSecciones } from "@/lib/db/schema";
 import { sectionSchemaIsactive } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -57,7 +57,7 @@ export async function PATCH(
                 .where(eq(landingSecciones.id, sectionid));
         }
 
-        revalidatePath("/sections")
+        revalidateTag("sections", { expire: 0 });
 
         return NextResponse.json(
             { success: "Section actualizada correctamente." },

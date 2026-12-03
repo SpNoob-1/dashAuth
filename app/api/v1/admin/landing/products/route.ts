@@ -4,7 +4,7 @@ import { db } from "@/index";
 import { products } from "@/lib/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { productSchemaReorden } from "@/schemas";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 
 export async function PUT(req: Request) {
@@ -46,7 +46,7 @@ export async function PUT(req: Request) {
         });
 
 
-        revalidatePath("/products")
+        revalidateTag("producst", { expire: 0 });
 
         return NextResponse.json(
             { success: "Productos reordenados correctamente." },

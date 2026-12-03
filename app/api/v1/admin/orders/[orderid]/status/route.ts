@@ -7,13 +7,13 @@ import { orderStateSchema } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { corsHeaders } from "@/lib/cors";
-import { sendOrderReadyEmail } from "@/lib/mail"; // Tu función de correo para pedido listo
+import { sendOrderReadyEmail } from "@/lib/mail";
 
 // Mapa estricto de transiciones válidas
 const VALID_TRANSITIONS: Record<string, string[]> = {
     PENDIENTE: ["EN_PREPARACION", "CANCELADO"],
-    EN_PREPARACION: ["LISTO", "CANCELADO"],
-    LISTO: ["ENTREGADO", "CANCELADO"],
+    EN_PREPARACION: ["LISTO", "CANCELADO", "PENDIENTE"],
+    LISTO: ["ENTREGADO", "CANCELADO", "EN_PREPARACION"],
 };
 
 export async function PATCH(

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, XCircle, Loader2, MapPin, Phone, Copy } from "lucide-react";
+import { ArrowRight, XCircle, Loader2, MapPin, Phone, Copy, ArrowLeft } from "lucide-react";
 import { FormattedOrder } from "./main-orders";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { toast } from "sonner";
 interface OrdersCardProps {
     order: FormattedOrder;
     nextStep?: { nextStateName: string; buttonLabel: string };
+    lastStep?: { lastStateName: string; buttonLabel: string };
     isUpdating: boolean;
     onStatusChange: (orderId: string, targetStateName: string) => void;
 }
@@ -20,6 +21,7 @@ const onCopy = (id: string) => {
 export function OrdersCard({
     order,
     nextStep,
+    lastStep,
     isUpdating,
     onStatusChange,
 }: OrdersCardProps) {
@@ -72,7 +74,26 @@ export function OrdersCard({
 
             {/* Botones de acción rápida (solo si no es un estado final) */}
             {!order.status.esFinal && (
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-center gap-2  pt-1">
+
+                    {lastStep && (
+                        <Button
+                            disabled={isUpdating}
+                            onClick={() => onStatusChange(order.id, lastStep.lastStateName)
+                            }
+                            variant={"default"}
+                        >
+                            {isUpdating ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                                <>
+                                    {/* {lastStep.buttonLabel} */}
+                                    <ArrowLeft className="h-3.5 w-3.5" />
+                                </>
+                            )}
+                        </Button>
+                    )}
+
                     {nextStep && (
                         <Button
                             disabled={isUpdating}

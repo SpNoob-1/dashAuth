@@ -4,7 +4,7 @@ import { db } from "@/index";
 import { billboards } from "@/lib/db/schema";
 import { billboardSchema } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -53,7 +53,7 @@ export async function PATCH(
             return NextResponse.json({ error: "Billboard no encontrado" }, { status: 404 }); // Corregido el typo
         }
 
-        revalidatePath(`/billboards`); // Corregido para apuntar a la ruta correcta de carteles
+        revalidateTag("billboards", { expire: 0 });
 
         return NextResponse.json(
             { success: "Billboard actualizado correctamente." },

@@ -6,7 +6,7 @@ import { db } from "@/index";
 import { categories } from "@/lib/db/schema";
 import { categorySchemaIsLanding } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -57,7 +57,8 @@ export async function PATCH(
                 .where(eq(categories.id, categoryid));
         }
 
-        revalidatePath("/categories")
+        revalidateTag("categories", { expire: 0 });
+        revalidateTag(`category-${categoryid}`, { expire: 0 });
 
         return NextResponse.json(
             { success: "Category actualizado correctamente." },

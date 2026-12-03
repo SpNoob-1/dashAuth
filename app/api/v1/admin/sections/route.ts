@@ -3,7 +3,7 @@ import { db } from "@/index";
 import { landingSecciones } from "@/lib/db/schema";
 import { sectionSchema } from "@/schemas";
 import { getCurrentUser } from '@/lib/auth';
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function POST(req: Request) {
     try {
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
             })
             .returning();
 
-        revalidatePath(`/sections`);
+        revalidateTag("sections", { expire: 0 });
 
         return NextResponse.json(
             { success: "Section creado correctamente.", data: newSection },

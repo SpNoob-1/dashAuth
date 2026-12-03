@@ -3,7 +3,7 @@ import { db } from "@/index";
 import { products, images } from "@/lib/db/schema";
 import { productSchema } from "@/schemas";
 import { getCurrentUser } from '@/lib/auth';
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function POST(req: Request) {
     try {
@@ -54,7 +54,8 @@ export async function POST(req: Request) {
             );
         }
 
-        revalidatePath(`/products`);
+        revalidateTag("products", { expire: 0 });
+        revalidateTag("landing", { expire: 0 });
 
         return NextResponse.json(
             { success: "Producto creado correctamente.", data: newProduct },

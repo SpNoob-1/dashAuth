@@ -4,7 +4,7 @@ import { db } from "@/index";
 import { categories } from "@/lib/db/schema";
 import { categorySchema } from "@/schemas"; // O usa tu esquema parcial si lo creaste
 import { getCurrentUser } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -53,7 +53,8 @@ export async function PATCH(
             return NextResponse.json({ error: "Categoría no encontrada" }, { status: 404 });
         }
 
-        revalidatePath(`/categories`);
+        revalidateTag("categories", { expire: 0 });
+        revalidateTag(`category-${categoryid}`, { expire: 0 });
 
         return NextResponse.json(
             { success: "Categoría actualizada correctamente." },

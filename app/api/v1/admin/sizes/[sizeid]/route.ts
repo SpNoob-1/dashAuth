@@ -4,7 +4,7 @@ import { db } from "@/index";
 import { sizes } from "@/lib/db/schema";
 import { sizeSchema } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -53,7 +53,7 @@ export async function PATCH(
             return NextResponse.json({ error: "Talla no encontrada" }, { status: 404 });
         }
 
-        revalidatePath(`/sizes`);
+        revalidateTag("sizes", { expire: 0 });
 
         return NextResponse.json(
             { success: "Talla actualizada correctamente." },

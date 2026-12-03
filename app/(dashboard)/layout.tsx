@@ -15,7 +15,7 @@ export default async function DashboardLayout({
     }
 
     if (user.rol !== "ADMIN") {
-        redirect("/auth/loguin")
+        redirect("/auth/login")
     }
 
     return (

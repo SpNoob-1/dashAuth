@@ -27,10 +27,21 @@ const NEXT_STEP_CONFIG: Record<string, { nextStateName: string; buttonLabel: str
     },
     EN_PREPARACION: {
         nextStateName: "LISTO",
-        buttonLabel: "Marcar Listo",
+        buttonLabel: "Listo",
     },
     LISTO: {
         nextStateName: "ENTREGADO",
+        buttonLabel: "Entregar",
+    },
+};
+
+const LAST_STEP_CONFIG: Record<string, { lastStateName: string; buttonLabel: string }> = {
+    EN_PREPARACION: {
+        lastStateName: "PENDIENTE",
+        buttonLabel: "PENDIENTE",
+    },
+    LISTO: {
+        lastStateName: "EN_PREPARACION",
         buttonLabel: "Entregar",
     },
 };
@@ -106,6 +117,7 @@ export function OrdersList({ data, states }: OrdersListProps) {
                                             key={order.id}
                                             order={order}
                                             nextStep={NEXT_STEP_CONFIG[order.status.nombre]}
+                                            lastStep={LAST_STEP_CONFIG[order.status.nombre]}
                                             isUpdating={loadingOrderId === order.id}
                                             onStatusChange={handleStatusChange}
                                         />

@@ -1,4 +1,4 @@
-// api/v1/admin/landing/products/
+// api/v1/admin/landing/products/[productid]/toggle-landing
 
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
@@ -6,7 +6,7 @@ import { db } from "@/index";
 import { products } from "@/lib/db/schema";
 import { productSchemaIsLanding } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -63,7 +63,9 @@ export async function PATCH(
         }
 
 
-        revalidatePath("/products")
+        revalidateTag("producst", { expire: 0 });
+        revalidateTag(`product-${productid}`, { expire: 0 });
+
         return NextResponse.json(
             { success: "Producto actualizado correctamente." },
             { status: 200 }

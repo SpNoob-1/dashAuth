@@ -3,7 +3,7 @@ import { db } from "@/index";
 import { sizes } from "@/lib/db/schema";
 import { sizeSchema } from "@/schemas";
 import { getCurrentUser } from '@/lib/auth';
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function POST(req: Request) {
     try {
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
             })
             .returning();
 
-        revalidatePath(`/sizes`);
+        revalidateTag("products", { expire: 0 })
 
         return NextResponse.json(
             { success: "Talla creada correctamente.", data: newSize },

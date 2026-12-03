@@ -27,6 +27,8 @@ export const ADMIN_ROUTES = [
     "/api/v1/admin/sections",
     "/api/v1/admin/sizes",
     "/api/v1/auth/settings",
+    "/api/v1/admin/products",
+    "/api/v1/admin/products",
     "/configuracion",
     "/billboards",
     "/categories",
@@ -49,10 +51,10 @@ export const PROTECTED_API_ROUTES = [
     "/api/v1/user",
     "/api/v1/checkout",
     "/api/v1/addresses",
-    "/api/v1/auth/settings-user",
-    "/api/v1/auth/users",
-    "/api/v1/orders/my-orders",
-    "/api/v1/orders",
+    "api/v1/auth/settings-user",
+    "api/v1/auth/users",
+    "api/v1/orders/my-orders",
+    "api/v1/orders/",
 ];
 
 export const API_AUTH_PREFIX = "/api/v1/auth";

@@ -4,7 +4,7 @@ import { db } from "@/index";
 import { categories } from "@/lib/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { categoryctSchemaReorden } from "@/schemas";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PUT(req: Request) {
     try {
@@ -43,7 +43,7 @@ export async function PUT(req: Request) {
             }
         });
 
-        revalidatePath("/categories")
+        revalidateTag("categories", { expire: 0 });
 
         return NextResponse.json(
             { success: "Categoría reordenada correctamente." },

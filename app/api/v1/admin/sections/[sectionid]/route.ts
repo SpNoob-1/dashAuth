@@ -4,7 +4,7 @@ import { db } from "@/index";
 import { landingSecciones } from "@/lib/db/schema";
 import { sectionSchema } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -54,7 +54,7 @@ export async function PATCH(
             return NextResponse.json({ error: "Section no encontrado" }, { status: 404 });
         }
 
-        revalidatePath(`/sections`);
+        revalidateTag("sections", { expire: 0 });
 
         return NextResponse.json(
             { success: "Section actualizada correctamente." },

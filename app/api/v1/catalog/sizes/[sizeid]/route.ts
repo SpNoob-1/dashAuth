@@ -9,7 +9,7 @@ export async function GET(
     props: { params: Promise<{ sizeid: string }> }
 ) {
     try {
-
+        console.log("🔥 [DB HIT] Consultando categorías en PostgreSQL...");
         const { sizeid } = await props.params;
 
         if (!sizeid) {

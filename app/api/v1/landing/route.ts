@@ -10,6 +10,7 @@ export async function GET(
     req: Request
 ) {
     try {
+        console.log("🔥 [DB HIT] Consultando categorías en PostgreSQL...");
         const { searchParams } = new URL(req.url);
 
         const categoryId = searchParams.get("categoryid") || undefined;

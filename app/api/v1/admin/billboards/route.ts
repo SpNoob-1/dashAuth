@@ -3,7 +3,7 @@ import { db } from "@/index";
 import { billboards } from "@/lib/db/schema";
 import { billboardSchema } from "@/schemas";
 import { getCurrentUser } from '@/lib/auth';
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function POST(req: Request) {
     try {
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
             })
             .returning();
 
-        revalidatePath(`/billboards`);
+        revalidateTag("categories", { expire: 0 });
 
         return NextResponse.json(
             { success: "Billboard creado correctamente.", data: newBillboard },

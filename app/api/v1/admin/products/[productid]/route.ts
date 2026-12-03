@@ -4,6 +4,7 @@ import { db } from "@/index";
 import { products, images } from "@/lib/db/schema";
 import { productSchemaUpdate } from "@/schemas";
 import { getCurrentUser } from "@/lib/auth";
+import { revalidateTag } from "next/cache";
 
 export async function PATCH(
     req: Request,
@@ -65,6 +66,9 @@ export async function PATCH(
                 }))
             );
         }
+
+        revalidateTag("producst", { expire: 0 });
+        revalidateTag(`product-${productid}`, { expire: 0 });
 
         return NextResponse.json(
             { success: "Producto actualizado correctamente." },
